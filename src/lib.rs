@@ -1,7 +1,7 @@
 //! SigmaOS-welcome-screen — First-boot welcome wizard for SigmaOS.
 
 /// Onboarding step
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub enum OnboardingStep {
     #[default]
     Welcome,
@@ -14,7 +14,7 @@ pub enum OnboardingStep {
 }
 
 /// Wizard state
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum WizardState {
     /// Not started
     Idle,
@@ -144,6 +144,51 @@ impl WelcomeWizard {
     pub fn reset(&mut self) {
         *self = Self::new();
     }
+
+    /// Persistable snapshot of wizard state.
+    pub fn snapshot(&self) -> WizardSnapshot {
+        WizardSnapshot {
+            current_step: self.current_step,
+            state: self.state,
+            selected_language: self.selected_language.clone(),
+            selected_theme: self.selected_theme.clone(),
+            username: self.username.clone(),
+            hostname: self.hostname.clone(),
+            steps_completed: self.steps_completed,
+        }
+    }
+
+    /// Restore wizard state from a snapshot.
+    pub fn restore(s: WizardSnapshot) -> Self {
+        Self {
+            current_step: s.current_step,
+            state: s.state,
+            selected_language: s.selected_language,
+            selected_theme: s.selected_theme,
+            username: s.username,
+            hostname: s.hostname,
+            steps_completed: s.steps_completed,
+        }
+    }
+}
+
+/// Serializable snapshot of [`WelcomeWizard`] state.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct WizardSnapshot {
+    /// Current onboarding step.
+    pub current_step: OnboardingStep,
+    /// Wizard lifecycle state.
+    pub state: WizardState,
+    /// Selected language.
+    pub selected_language: Option<String>,
+    /// Selected theme.
+    pub selected_theme: Option<String>,
+    /// Chosen username.
+    pub username: Option<String>,
+    /// Chosen hostname.
+    pub hostname: Option<String>,
+    /// Number of completed steps.
+    pub steps_completed: usize,
 }
 
 #[cfg(test)]
