@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -81,12 +83,20 @@ fn main() {
             "next" => {
                 w.next_step();
                 save(&w)?;
-                println!("step: {} (completed={})", step_name(w.current_step()), w.is_completed());
+                println!(
+                    "step: {} (completed={})",
+                    step_name(w.current_step()),
+                    w.is_completed()
+                );
             }
             "skip" => {
                 w.skip_step();
                 save(&w)?;
-                println!("step: {} (completed={})", step_name(w.current_step()), w.is_completed());
+                println!(
+                    "step: {} (completed={})",
+                    step_name(w.current_step()),
+                    w.is_completed()
+                );
             }
             "language" => {
                 if args.len() != 2 {

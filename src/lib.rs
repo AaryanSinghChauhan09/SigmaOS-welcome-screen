@@ -39,7 +39,9 @@ pub struct WelcomeWizard {
 }
 
 impl Default for WelcomeWizard {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl WelcomeWizard {
@@ -64,7 +66,9 @@ impl WelcomeWizard {
 
     /// Advance to next step
     pub fn next_step(&mut self) {
-        if self.state != WizardState::Running { return; }
+        if self.state != WizardState::Running {
+            return;
+        }
         self.current_step = match self.current_step {
             OnboardingStep::Welcome => OnboardingStep::LanguageSelection,
             OnboardingStep::LanguageSelection => OnboardingStep::ThemeSelection,
@@ -112,13 +116,19 @@ impl WelcomeWizard {
     }
 
     /// Get current step
-    pub fn current_step(&self) -> OnboardingStep { self.current_step }
+    pub fn current_step(&self) -> OnboardingStep {
+        self.current_step
+    }
 
     /// Get state
-    pub fn state(&self) -> &WizardState { &self.state }
+    pub fn state(&self) -> &WizardState {
+        &self.state
+    }
 
     /// Get steps completed count
-    pub fn steps_completed(&self) -> usize { self.steps_completed }
+    pub fn steps_completed(&self) -> usize {
+        self.steps_completed
+    }
 
     /// Get selected language
     pub fn selected_language(&self) -> Option<&str> {
@@ -214,13 +224,13 @@ mod tests {
         let mut wiz = WelcomeWizard::new();
         assert_eq!(wiz.current_step(), OnboardingStep::Welcome);
         assert_eq!(wiz.state(), &WizardState::Idle);
-        
+
         wiz.start();
         assert_eq!(wiz.state(), &WizardState::Running);
-        
+
         wiz.next_step();
         assert_eq!(wiz.current_step(), OnboardingStep::LanguageSelection);
-        
+
         // Complete all steps
         for _ in 0..6 {
             wiz.next_step();
@@ -236,7 +246,7 @@ mod tests {
         wiz.select_theme("dracula");
         wiz.set_username("alice");
         wiz.set_hostname("sigmaos");
-        
+
         assert_eq!(wiz.selected_language(), Some("en_US"));
         assert_eq!(wiz.selected_theme(), Some("dracula"));
         assert_eq!(wiz.username(), Some("alice"));
@@ -257,7 +267,7 @@ mod tests {
         wiz.start();
         wiz.next_step();
         wiz.select_language("fr_FR");
-        
+
         wiz.reset();
         assert_eq!(wiz.current_step(), OnboardingStep::Welcome);
         assert_eq!(wiz.state(), &WizardState::Idle);
@@ -269,10 +279,10 @@ mod tests {
         let mut wiz = WelcomeWizard::new();
         wiz.start();
         assert_eq!(wiz.steps_completed(), 0);
-        
+
         wiz.next_step();
         assert_eq!(wiz.steps_completed(), 1);
-        
+
         wiz.next_step();
         assert_eq!(wiz.steps_completed(), 2);
     }
@@ -289,29 +299,29 @@ mod tests {
     fn test_full_onboarding_flow() {
         let mut wiz = WelcomeWizard::new();
         wiz.start();
-        
+
         // Welcome -> Language
         wiz.select_language("de_DE");
         wiz.next_step();
-        
+
         // Language -> Theme
         wiz.select_theme("nord");
         wiz.next_step();
-        
+
         // Theme -> Driver
         wiz.next_step();
-        
+
         // Driver -> User
         wiz.set_username("bob");
         wiz.set_hostname("workstation");
         wiz.next_step();
-        
+
         // User -> Network
         wiz.next_step();
-        
+
         // Network -> Completed
         wiz.next_step();
-        
+
         assert!(wiz.is_completed());
         assert_eq!(wiz.selected_language(), Some("de_DE"));
         assert_eq!(wiz.selected_theme(), Some("nord"));
