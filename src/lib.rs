@@ -207,7 +207,7 @@ mod tests {
 
     #[test]
     fn test_step_order() {
-        let steps = vec![
+        let steps = [
             OnboardingStep::Welcome,
             OnboardingStep::LanguageSelection,
             OnboardingStep::ThemeSelection,
