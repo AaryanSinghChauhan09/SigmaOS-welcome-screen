@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-welcome-screen
+# AGENTS.md — SigmaOS-welcome-screen
 
 Machine-readable rules for AI agents working in this repository.
 
