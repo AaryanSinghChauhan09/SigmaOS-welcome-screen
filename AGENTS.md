@@ -23,3 +23,7 @@ cargo fmt
 ## Rules
 
 - No `unsafe` code (crate has `#![forbid(unsafe_code)]`).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-welcome-screen-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
