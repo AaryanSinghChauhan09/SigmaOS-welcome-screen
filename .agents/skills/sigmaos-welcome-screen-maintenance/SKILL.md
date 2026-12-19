@@ -1,6 +1,6 @@
 ---
 name: sigmaos-welcome-screen-maintenance
-description: Maintain SigmaOS-welcome-screen (system): First-run welcome screen
+description: "Maintain SigmaOS-welcome-screen (system): First-run welcome screen"
 ---
 
 # SigmaOS-welcome-screen Maintenance & Parity Skill
