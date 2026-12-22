@@ -3,7 +3,7 @@ name = "sigmaos_welcome_screen"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "First-run welcome onboarding screen, initial setup wizard, and desktop quick tour"
+description = "First-run welcome screen"
 
 [lib]
 name = "sigmaos_welcome_screen"
