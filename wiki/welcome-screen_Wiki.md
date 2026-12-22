@@ -4,7 +4,7 @@ First-run welcome screen
 
 ## Component contract
 
-- **Provides:** welcome-screen, first-run-wizard, desktop-tour
+- **Provides:** `welcome-screen`, `first-run-wizard`, `desktop-tour`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
