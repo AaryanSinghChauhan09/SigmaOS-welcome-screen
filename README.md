@@ -3,7 +3,7 @@
 - **Description:** First-run welcome screen
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~494 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `welcome-screen`, `first-run-wizard`, `desktop-tour`
 - **Depends on:** `SigmaOS-system`
 
