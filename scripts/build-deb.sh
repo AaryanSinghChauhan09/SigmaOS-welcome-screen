@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: First-run welcome screen
- First-run welcome screen
+ SigmaOS component: First-run welcome screen
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
