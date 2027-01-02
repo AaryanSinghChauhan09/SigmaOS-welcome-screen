@@ -1,5 +1,6 @@
 //! SigmaOS-welcome-screen — First-boot welcome wizard for SigmaOS.
 
+#![forbid(unsafe_code)]
 /// Onboarding step
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub enum OnboardingStep {
