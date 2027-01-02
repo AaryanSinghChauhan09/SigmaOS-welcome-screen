@@ -1,6 +1,7 @@
 ## SigmaOS-welcome-screen
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-welcome-screen — Development Plan
 - [welcome-screen_Wiki](welcome-screen_Wiki.md) — SigmaOS-welcome-screen Component Wiki
 
 ## Fleet
