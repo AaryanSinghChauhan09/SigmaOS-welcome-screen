@@ -1,0 +1,1 @@
+**SigmaOS-welcome-screen** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-welcome-screen) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-welcome-screen/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
